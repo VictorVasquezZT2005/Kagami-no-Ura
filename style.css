@@ -1,0 +1,320 @@
+/* style.css - Optimizada y Profesional con Mejoras */
+
+/* --- 0. Variables y Reseteo --- */
+:root {
+    --color-dark-bg: #111;
+    --color-container-bg: #222;
+    --color-text-light: #f0f0f0;
+    --color-accent: #81c784; /* Verde Terminal */
+    --color-secondary: #ff6347; /* Rojo/Naranja para Apoyo */
+    --color-divider: #444;
+    --transition-duration: 0.4s;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--color-dark-bg);
+    color: var(--color-text-light);
+    line-height: 1.6;
+    padding-top: 70px;
+    position: relative; /* Necesario para el botón flotante */
+    min-height: 100vh; /* Para asegurar que el footer esté abajo */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    padding-bottom: 80px; /* Espacio para el footer */
+}
+
+/* --- 1. Navbar Fijo y Responsive --- */
+.navbar {
+    background-color: #000;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--color-accent);
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+}
+
+.nav-list li {
+    margin-left: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--color-text-light);
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color var(--transition-duration), color var(--transition-duration);
+    border-radius: 4px;
+    display: block;
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: var(--color-divider);
+    color: var(--color-accent);
+}
+
+/* --- 2. Transiciones de Contenido (Fade In) --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.content-section {
+    display: none;
+    padding: 40px;
+    background-color: var(--color-container-bg);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+    margin-bottom: 30px;
+    opacity: 0;
+    transition: opacity var(--transition-duration) ease-out;
+}
+
+.content-section.active {
+    display: block;
+    opacity: 1;
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* --- 3. Estilos de Tipografía y Secciones --- */
+.section-title-japanese {
+    font-size: 3em;
+    color: var(--color-accent);
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #bbb;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+/* --- 4. Responsive Grid para Portada y Sinopsis --- */
+.cover-synopsis-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.cover-mockup {
+    text-align: center;
+}
+
+/* Estilo para la imagen de portada real */
+.cover-mockup img {
+    width: 100%;
+    max-width: 400px;
+    height: auto; 
+    margin: 0 auto 15px;
+    border: 3px solid var(--color-accent);
+    border-radius: 6px;
+    display: block;
+}
+
+.synopsis h3 {
+    color: var(--color-accent);
+    border-bottom: 2px solid var(--color-divider);
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+
+/* --- 5. Tarjetas de Personajes (RETRATO/VERTICAL) --- */
+.character-card {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #333;
+    border-left: 5px solid var(--color-accent);
+    transition: transform 0.3s ease-in-out;
+}
+
+.character-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.character-card.reverse {
+    flex-direction: row-reverse;
+    border-left: none;
+    border-right: 5px solid var(--color-accent);
+}
+
+/* Contenedor de imagen (150px x 225px, proporción 2:3) */
+.character-image {
+    width: 150px; 
+    height: 225px; 
+    background-color: #555;
+    border-radius: 4px;
+    margin-right: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-divider); 
+}
+
+/* Estilo para la imagen de personaje real */
+.character-image img { 
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+.character-card.reverse .character-image {
+    margin-right: 0;
+    margin-left: 30px;
+}
+
+.character-info h3 {
+    color: var(--color-accent);
+    margin-top: 0;
+    font-size: 1.5em;
+}
+
+.character-role {
+    font-style: italic;
+    color: #bbb;
+    margin-top: -10px;
+    margin-bottom: 10px;
+}
+
+/* --- 6. Estructura --- */
+.structure-detail {
+    background-color: #333;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    border-left: 5px solid var(--color-accent);
+}
+
+.structure-detail h3 {
+    color: var(--color-accent);
+    border-bottom: 1px dashed var(--color-divider);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+/* --- 7. Botón de Soporte Flotante (Donación) --- */
+.support-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--color-secondary);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    z-index: 990;
+    box-shadow: 0 5px 15px rgba(255, 99, 71, 0.4);
+    transition: transform 0.3s ease-in-out, background-color 0.3s;
+}
+
+.support-button:hover {
+    background-color: #cc4f38;
+    transform: scale(1.05);
+}
+
+/* --- 8. Footer Profesional (Minimalista) --- */
+.site-footer {
+    background-color: #000;
+    color: #bbb;
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid var(--color-divider);
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+
+/* --- 9. Media Queries (Responsiveness) --- */
+@media (max-width: 800px) {
+    .navbar {
+        flex-direction: column;
+        padding: 10px;
+        position: static;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+    }
+
+    .nav-list {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-list li {
+        margin: 5px 10px;
+    }
+
+    .cover-synopsis-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .character-card, .character-card.reverse {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* Ajuste de imágenes verticales en móvil */
+    .character-image {
+        margin: 0 0 15px 0 !important;
+        width: 180px; 
+        height: 270px; /* Mantiene la proporción 2:3 */
+    }
+
+    .character-card.reverse {
+        border-right: none;
+        border-left: 5px solid var(--color-accent);
+    }
+
+    .support-button {
+        padding: 12px 20px;
+        font-size: 1em;
+        bottom: 10px;
+        right: 10px;
+    }
+}
