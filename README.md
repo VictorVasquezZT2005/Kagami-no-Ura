@@ -1,4 +1,3 @@
-```markdown
 # 鏡の裏 | KAGAMI NO URA (Detrás del Espejo)
 
 > **Manga Original: Drama Psicológico / Romance / Slice of Life**
